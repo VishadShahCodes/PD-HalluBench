@@ -1,0 +1,36 @@
+{
+  "llama": {
+    "model": "llama3.1:8b",
+    "parameter_size": "8.0B",
+    "quantization": "Q4_K_M",
+    "family": "llama",
+    "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+    "first_run_date": "2026-12-03",
+    "last_run_date": "2026-12-06"
+  },
+  "gemma": {
+    "model": "gemma3:12b",
+    "parameter_size": "11.8B",
+    "quantization": "Q4_K_M",
+    "family": "gemma3",
+    "digest": "b92b218582c521ba287f38f1d6057dcd3c6cbff036f13cac97b5d861f5e58ec3",
+    "first_run_date": "2026-12-03",
+    "last_run_date": "2026-12-06"
+  },
+  "qwen": {
+    "model": "qwen3:8b",
+    "parameter_size": "8.2B",
+    "quantization": "Q4_K_M",
+    "family": "qwen3",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "first_run_date": "2026-12-03",
+    "last_run_date": "2026-12-06"
+  },
+  "gemini": {
+    "model": "gemini-3.5-flash-lite",
+    "access": "Gemini API free tier",
+    "first_run_date": "2026-12-03",
+    "last_run_date": "2026-12-06"
+  },
+  "ollama_version": "0.40.19"
+}
