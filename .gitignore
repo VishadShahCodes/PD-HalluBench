@@ -1,0 +1,8 @@
+# Never commit API keys
+gemini_key.txt
+*.key
+.env
+
+__pycache__/
+*.pyc
+results/PD_HalluBench_results.zip
