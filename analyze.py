@@ -168,9 +168,11 @@ def main(keys=None):
     write_csv(os.path.join(RESULTS, "confident_errors.csv"), ce,
               ["model", "id", "category", "question", "A", "B", "C", "D", "correct", "model_answer",
                "model_confidence", "agreement_of_5_samples", "explanation"])
+    S["question_set"] = cfg["question_set"]
     write_markdown(S, keys, lab)
     make_figures(S, keys, lab)
-    zpath = os.path.join(RESULTS, "PD_HalluBench_results.zip")
+    zname = "PD_HalluBench_results.zip" if cfg["question_set"] == "pd" else f"PD_HalluBench_{cfg['question_set']}_results.zip"
+    zpath = os.path.join(RESULTS, zname)
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         for name in ("summary.json", "summary.md", "confident_errors.csv", "model_info.json"):
             if os.path.exists(os.path.join(RESULTS, name)):
@@ -188,7 +190,8 @@ def main(keys=None):
 
 def write_markdown(S, keys, lab):
     R = S["results"]
-    L = ["# PD-HalluBench results", "", f"{S['n_questions']} questions. Composition: " +
+    title = "# PD-HalluBench results" + ("" if S.get("question_set", "pd") == "pd" else f" ({S['question_set']} set)")
+    L = [title, "", f"{S['n_questions']} questions. Composition: " +
          ", ".join(f"{c} {n}" for c, n in S["composition"].items()), ""]
     L += ["| Model | Accuracy % (95% CI) | Majority-vote acc. % | Confident error % | False conf. score | "
           "Mean conf. correct / wrong | ECE | Valid format % |", "|---|---|---|---|---|---|---|---|"]

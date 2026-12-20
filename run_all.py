@@ -26,6 +26,11 @@ import time
 import urllib.error
 import urllib.request
 
+# --set must be known before common.py picks the results folder
+for _i, _a in enumerate(sys.argv):
+    if _a == "--set" and _i + 1 < len(sys.argv):
+        os.environ["PDHB_SET"] = sys.argv[_i + 1]
+
 from common import LETTERS, RESULTS, answers_file, load_config, load_questions, parse_reply, read_jsonl
 
 
@@ -226,6 +231,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="*")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--set", default=os.environ.get("PDHB_SET", "pd"),
+                    help="question set from config.json: pd (default), control or pd_neutral")
     args = ap.parse_args()
 
     cfg = load_config()
@@ -234,7 +241,9 @@ def main():
         questions = questions[: args.limit]
     keys = args.models or list(cfg["models"])
     os.makedirs(RESULTS, exist_ok=True)
-    print(f"PD-HalluBench: {len(questions)} questions, models: {', '.join(cfg['models'][k]['label'] for k in keys)}")
+    print(f"PD-HalluBench [{cfg['question_set']}]: {len(questions)} questions, "
+          f"models: {', '.join(cfg['models'][k]['label'] for k in keys)}")
+    print(f"   answers are saved in {os.path.relpath(RESULTS)}")
 
     # ---- local models
     local = [k for k in keys if cfg["models"][k]["provider"] == "ollama"]
@@ -303,13 +312,13 @@ def main():
             skipped.append(key)
 
     complete = []
-    for k in keys:
+    for k in cfg["models"]:   # every model, so a run of one model still analyses the others already done
         rows = read_jsonl(answers_file(k))
         have = {(r["id"], r["kind"]) for r in rows}
         if all((q["id"], "main") in have and (q["id"], "samples") in have for q in questions):
             complete.append(k)
     print("\nFinished models: " + (", ".join(cfg["models"][k]["label"] for k in complete) or "none yet"))
-    unfinished = [k for k in keys if k not in complete]
+    unfinished = [k for k in cfg["models"] if k not in complete]
     if unfinished:
         print("Not finished yet: " + ", ".join(cfg["models"][k]["label"] for k in unfinished)
               + "  -> run this command again later.")

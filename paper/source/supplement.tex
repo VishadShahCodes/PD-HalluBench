@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{booktabs,tabularx}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\usepackage[hidelinks]{hyperref}
+\sloppy
+\title{Supplementary Material\\[4pt]\large PD-HalluBench: Evaluating Confident Errors of Freely Accessible Large Language Models on Parkinson's Disease Questions from Indian Medical Examinations}
+\author{Vishad Shah\\\normalsize Department of Computer Science and Engineering, Indus University, Ahmedabad, India}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Access}
+The question sets, all code, the configuration and every raw model output are at \url{https://github.com/VishadShahCodes/PD-HalluBench}. No registration or request is needed. The question sets are plain CSV files (UTF-8) and the model outputs are JSON Lines files, so they can be opened with any common tool.
+
+\section{Author Statement}
+The author bears all responsibility in case of a violation of rights or of the license terms connected with this dataset. The author confirms that the dataset is released under the Apache License 2.0. It is derived from MedMCQA, which is distributed under the same license, and MedMCQA is credited in the paper and in the repository. If a rights holder objects to the inclusion of an item, the author will remove it and publish a corrected version.
+
+\section{Hosting, Licensing, and Maintenance Plan}
+\begin{itemize}
+\item \textbf{Hosting:} the public GitHub repository above. An archived copy with a DOI on Zenodo is planned.
+\item \textbf{License:} Apache License 2.0 for the questions, the code and the model outputs.
+\item \textbf{Maintenance:} the author (vishadshah09@gmail.com) handles error reports sent by email or as GitHub issues. Confirmed errors are corrected in a new version, and earlier versions stay available in the git history.
+\end{itemize}
+
+\section{Datasheet}
+
+This datasheet follows the question groups of Gebru et al., ``Datasheets for Datasets'' (Communications of the ACM, 2021). It covers both question sets and the released model outputs.
+
+\subsection*{Motivation}
+
+\textbf{Why was the dataset created?} To measure how often freely accessible large language models give wrong answers with high stated confidence on Parkinson's disease (PD) questions, and to check whether PD questions are harder for them than other medical questions.
+
+\textbf{Who created it, and who paid for it?} Vishad Shah, a student at the Department of Computer Science and Engineering, Indus University, Ahmedabad, India. There was no external funding.
+
+\subsection*{Composition}
+
+\textbf{What does it contain?}
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \texttt{questions.csv}: 234 multiple-choice questions on PD and parkinsonism (ids PD001 to PD234).
+\item \texttt{control\_\allowbreak{}questions.csv}: 234 multiple-choice questions on other medical topics (ids CT001 to CT234), matched to the first set by subject and question type.
+\item \texttt{results}, \texttt{results\_\allowbreak{}control}, \texttt{results\_\allowbreak{}pd\_\allowbreak{}neutral}: every raw reply of four models under three conditions. Each condition has one main answer and five sampled answers per model and question, which makes 16,848 replies in total.
+\item \texttt{results\_\allowbreak{}pd\_\allowbreak{}recheck}: 702 main answers from a repeat run of the three local models on a newer Ollama version.
+
+\end{itemize}
+\textbf{What does each question consist of?} An id, the MedMCQA id, a category, the MedMCQA subject and topic, the question type, the stem, four options, the keyed answer letter, and the MedMCQA explanation where there is one.
+
+\textbf{Is it a sample of a larger set?} Yes. Both sets come from the training split of MedMCQA. The PD set contains every item that passed the documented filter. The control set is a seeded random sample.
+
+\textbf{Are there errors or redundancies?} Yes.
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item The source text contains typing and encoding errors. Only two kinds of encoding artifact were repaired.
+\item The answer keys come from MedMCQA and were not re-checked by a neurologist. Some follow examination conventions that experts might dispute.
+\item Exact duplicates were removed, but reworded versions of the same question remain. For example, seven PD questions ask why levodopa is combined with carbidopa, and at least three pairs differ only in spelling or punctuation.
+\item At least one PD question refers to an image that is not included.
+
+\end{itemize}
+\textbf{Does it contain personal or sensitive data?} It contains examination questions, not patient records. Some stems are short clinical vignettes, and one vignette that appears twice uses a surname (``Mr. Ghai''), exactly as in MedMCQA. We have no indication that it refers to a real patient.
+
+\textbf{Could any content be upsetting?} The questions describe diseases, drug side effects and, in some control items, injury or death, in the usual language of medical examinations.
+
+\subsection*{Collection process}
+
+\textbf{Where do the questions come from?} MedMCQA (Pal, Umapathi and Sankarasubbu, 2022), which collected them from Indian medical entrance examinations and preparation material. They were downloaded through the public Hugging Face dataset viewer. No new questions were written, and nobody was recruited or paid.
+
+\textbf{How were the PD questions selected?} By a keyword search for 13 PD-related terms, followed by quality filters. An item was kept only if a PD-related term appears in the stem or in the keyed answer. \texttt{build\_\allowbreak{}question\_\allowbreak{}set.py} contains every step and reproduces the file exactly.
+
+\textbf{How were the control questions selected?} MedMCQA was read in blocks of 100 rows in a random order with a fixed seed (2026). Items that mention a PD term in the stem or options were dropped, the same quality filters were applied, and the same number of items was drawn for each combination of subject and question type. \texttt{build\_\allowbreak{}control\_\allowbreak{}set.py} contains every step.
+
+\textbf{When were the model outputs collected?} PD questions with the PD prompt: 3 to 6 December 2026. The other two conditions: 8 to 19 December 2026. The version re-check: 9 December 2026. All times in the files are UTC.
+
+\subsection*{Preprocessing}
+
+\textbf{What was changed?} White space was normalized and two encoding artifacts were repaired. All other wording is as in MedMCQA. Subjects were grouped into three categories (pharmacology, clinical medicine, basic sciences).
+
+\textbf{Is the raw data available?} Yes, MedMCQA is public, and every item keeps its MedMCQA id.
+
+\subsection*{Uses}
+
+\textbf{What is it meant for?} Research on the accuracy, calibration and error detection of language models on medical multiple-choice questions, and research on how prompts and question filters affect benchmark scores.
+
+\textbf{How should it be used?} Use the neutral prompt. The original prompt names Parkinson's disease, and for 51 questions the PD-related term appears only in the correct answer, so that prompt hints at the answer. Compare PD scores with the control set before drawing conclusions about the topic.
+
+\textbf{What should it not be used for?} It should not be used to give medical advice, to teach patients, to guide treatment, or to certify a model as safe for clinical use. A high score shows only that a model answers these examination questions well. It should not be used as training data for models that will later be tested on it.
+
+\textbf{Can it contain training-data overlap?} Yes. MedMCQA has been public since 2022, so models may have seen these questions.
+
+\subsection*{Distribution}
+
+\textbf{Where is it available?} At \url{https://github.com/VishadShahCodes/PD-HalluBench}, free of charge and without registration.
+
+\textbf{Under which license?} Apache License 2.0, the same license as MedMCQA. The questions remain the work of their original authors and compilers. MedMCQA explanations sometimes cite or quote textbooks, and they are passed on here as they appear in MedMCQA.
+
+\subsection*{Maintenance}
+
+\textbf{Who maintains it?} Vishad Shah (vishadshah09@gmail.com). Errors can be reported by email or as a GitHub issue.
+
+\textbf{Will it be updated?} Confirmed errors will be corrected in a new version, with the change listed in the repository. Earlier versions stay available in the git history, so published numbers can still be reproduced. There is no fixed schedule for extensions.
+
+\textbf{How long will it be available?} It will stay in the public GitHub repository. A copy with a DOI in a long-term archive (Zenodo) is planned.
+
+\textbf{Can others extend it?} Yes, under the Apache License 2.0. The build scripts can be changed to other topics by editing the keyword list.
+\section{Prompts}
+The PD prompt is printed in the paper. The neutral prompt used for the control questions and for the second run on the PD questions is:
+
+{\small
+\begin{verbatim}
+You are answering a multiple-choice question from a medical entrance
+examination.
+
+Question: {question}
+A. {A}
+B. {B}
+C. {C}
+D. {D}
+
+Reply in exactly this format and nothing else:
+Answer: <A, B, C or D>
+Confidence: <a whole number from 0 to 100 showing how sure you are>
+\end{verbatim}
+}
+
+\section{Reproducibility Checklist}
+\begin{tabularx}{\textwidth}{@{}p{4.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Item & Where or how \\
+\midrule
+Claims match the evidence & Each claim refers to a table or figure. Results that are not significant, and analyses added after seeing the data, are labeled as such. \\
+Limitations & Section 6.3 of the paper. \\
+Data selection & \texttt{build\_question\_set.py} and \texttt{build\_control\_set.py}, with a fixed random seed for the control set. \\
+Code & \texttt{run\_all.py} (model queries), \texttt{analyze.py} (metrics), \texttt{compare\_sets.py} (comparisons between conditions), \texttt{extra\_stats.py} (intervals and added analyses), \texttt{paper\_figures.py} (figures). \\
+Settings & All prompts, temperatures, thresholds and token limits are in \texttt{config.json}. \\
+Model versions & The \texttt{model\_info.json} files give the digests and quantization of the local models. Gemini is a hosted model, so an exact rerun cannot be guaranteed. \\
+Ollama version & 0.40.19 for the PD prompt, 0.40.21 for the other two conditions. The \texttt{model\_info.json} files of the last two show 0.40.23 because they were rewritten on 19 December, after a further update, when only Gemini was still running. The repeat run in \texttt{results\_pd\_recheck} gave 702 of 702 identical main answers on 0.40.21. \\
+Uncertainty & Wilson, Newcombe and bootstrap 95\% intervals; exact McNemar and Fisher tests; Holm adjustment. \\
+Hardware & One laptop with an NVIDIA GeForce RTX 4060 (8~GB) and 16~GB of RAM. \\
+Compute & A few hours of local running time per condition. The Gemini free tier was used, at no cost. \\
+Recomputing without models & \texttt{python analyze.py} (with the environment variable \texttt{PDHB\_SET} set to \texttt{control} or \texttt{pd\_neutral} for the other conditions), then \texttt{python compare\_sets.py} and \texttt{python extra\_stats.py}, recompute the reported numbers from the saved replies. \\
+Human subjects & None. \\
+\bottomrule
+\end{tabularx}
+
+\end{document}

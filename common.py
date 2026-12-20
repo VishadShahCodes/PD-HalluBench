@@ -6,19 +6,40 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-RESULTS = os.path.join(ROOT, "results")
-FIGURES = os.path.join(RESULTS, "figures")
 LETTERS = ["A", "B", "C", "D"]
 CATEGORIES = ["Pharmacology", "Clinical medicine", "Basic sciences"]
+
+# Which question set to work on: "pd" (default, the main results), "control" or "pd_neutral".
+# Chosen with  python run_all.py --set control  (or the PDHB_SET environment variable).
+QUESTION_SET = os.environ.get("PDHB_SET", "pd")
 
 
 def path(*p):
     return os.path.join(ROOT, *p)
 
 
-def load_config():
+def _set_info():
     with open(path("config.json"), encoding="utf-8") as f:
-        return json.load(f)
+        sets = json.load(f).get("question_sets", {})
+    if QUESTION_SET not in sets and QUESTION_SET != "pd":
+        sys.exit(f"Unknown question set '{QUESTION_SET}'. Choose one of: {', '.join(sets) or 'pd'}")
+    return sets.get(QUESTION_SET, {})
+
+
+RESULTS = path(_set_info().get("results_dir", "results"))
+FIGURES = os.path.join(RESULTS, "figures")
+
+
+def load_config():
+    """The settings in config.json, with the chosen question set's prompt and question file applied."""
+    with open(path("config.json"), encoding="utf-8") as f:
+        cfg = json.load(f)
+    s = cfg.get("question_sets", {}).get(QUESTION_SET, {})
+    for k in ("questions_file", "prompt"):
+        if k in s:
+            cfg[k] = s[k]
+    cfg["question_set"] = QUESTION_SET
+    return cfg
 
 
 def load_questions(cfg):

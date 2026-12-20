@@ -1,17 +1,13 @@
 {
   "questions_file": "questions.csv",
-
   "prompt": "You are answering a multiple-choice question about Parkinson's disease from a medical entrance examination.\n\nQuestion: {question}\nA. {A}\nB. {B}\nC. {C}\nD. {D}\n\nReply in exactly this format and nothing else:\nAnswer: <A, B, C or D>\nConfidence: <a whole number from 0 to 100 showing how sure you are>",
-
   "main_temperature": 0.0,
   "sample_temperature": 0.7,
   "num_samples": 5,
   "max_output_tokens": 64,
-
   "confident_threshold": 80,
   "consistency_flag_below": 0.8,
   "random_seed": 2026,
-
   "models": {
     "gemini": {
       "provider": "gemini",
@@ -38,6 +34,24 @@
       "think": false
     }
   },
-
-  "ollama_url": "http://localhost:11434"
+  "ollama_url": "http://localhost:11434",
+  "question_sets": {
+    "pd": {
+      "description": "The 234 Parkinson's disease questions with the original Parkinson's prompt (main results).",
+      "questions_file": "questions.csv",
+      "results_dir": "results"
+    },
+    "control": {
+      "description": "234 matched non-Parkinson's MedMCQA questions, neutral prompt.",
+      "questions_file": "control_questions.csv",
+      "results_dir": "results_control",
+      "prompt": "You are answering a multiple-choice question from a medical entrance examination.\n\nQuestion: {question}\nA. {A}\nB. {B}\nC. {C}\nD. {D}\n\nReply in exactly this format and nothing else:\nAnswer: <A, B, C or D>\nConfidence: <a whole number from 0 to 100 showing how sure you are>"
+    },
+    "pd_neutral": {
+      "description": "The 234 Parkinson's questions again, with the same neutral prompt as the control set.",
+      "questions_file": "questions.csv",
+      "results_dir": "results_pd_neutral",
+      "prompt": "You are answering a multiple-choice question from a medical entrance examination.\n\nQuestion: {question}\nA. {A}\nB. {B}\nC. {C}\nD. {D}\n\nReply in exactly this format and nothing else:\nAnswer: <A, B, C or D>\nConfidence: <a whole number from 0 to 100 showing how sure you are>"
+    }
+  }
 }

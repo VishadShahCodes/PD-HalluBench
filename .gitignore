@@ -5,4 +5,4 @@ gemini_key.txt
 
 __pycache__/
 *.pyc
-results/PD_HalluBench_results.zip
+results*/*.zip

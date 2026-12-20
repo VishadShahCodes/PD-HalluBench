@@ -1,0 +1,342 @@
+{
+  "n_questions": 234,
+  "settings": {
+    "prompt": "You are answering a multiple-choice question from a medical entrance examination.\n\nQuestion: {question}\nA. {A}\nB. {B}\nC. {C}\nD. {D}\n\nReply in exactly this format and nothing else:\nAnswer: <A, B, C or D>\nConfidence: <a whole number from 0 to 100 showing how sure you are>",
+    "main_temperature": 0.0,
+    "sample_temperature": 0.7,
+    "num_samples": 5,
+    "max_output_tokens": 64,
+    "confident_threshold": 80,
+    "consistency_flag_below": 0.8
+  },
+  "models": {
+    "gemini": {
+      "label": "Gemini 3.5 Flash-Lite",
+      "model_id": "gemini-3.5-flash-lite"
+    },
+    "llama": {
+      "label": "Llama 3.1 8B",
+      "model_id": "llama3.1:8b"
+    },
+    "gemma": {
+      "label": "Gemma 3 12B",
+      "model_id": "gemma3:12b"
+    },
+    "qwen": {
+      "label": "Qwen3 8B",
+      "model_id": "qwen3:8b"
+    }
+  },
+  "composition": {
+    "Pharmacology": 102,
+    "Clinical medicine": 102,
+    "Basic sciences": 30
+  },
+  "gold_letter_distribution": {
+    "B": 56,
+    "C": 62,
+    "A": 64,
+    "D": 52
+  },
+  "results": {
+    "gemini": {
+      "n": 234,
+      "valid_format_pct": 100.0,
+      "confidence_given_pct": 100.0,
+      "accuracy_pct": 91.88034188034187,
+      "accuracy_ci95": [
+        87.66729698083792,
+        94.74049038688918
+      ],
+      "majority_vote_accuracy_pct": 91.45299145299145,
+      "error_pct": 8.11965811965812,
+      "confident_error_pct": 8.11965811965812,
+      "confident_error_ci95": [
+        5.259509613110824,
+        12.332703019162084
+      ],
+      "false_confidence_score": 1.0,
+      "mean_conf_correct": 98.94418604651163,
+      "mean_conf_wrong": 95.26315789473684,
+      "ece": 0.06764957264957269,
+      "reliability": [
+        {
+          "bin": "80-90",
+          "n": 3,
+          "accuracy": 0.6666666666666666,
+          "mean_confidence": 0.85
+        },
+        {
+          "bin": "90-100",
+          "n": 231,
+          "accuracy": 0.922077922077922,
+          "mean_confidence": 0.9882251082251082
+        }
+      ],
+      "consistency": {
+        "auroc": 0.7414932680538555,
+        "precision": 0.5384615384615384,
+        "recall": 0.3684210526315789,
+        "f1": 0.4375,
+        "flagged_pct": 5.555555555555555,
+        "mean_agreement_correct": 0.9804651162790698,
+        "mean_agreement_wrong": 0.7473684210526316
+      },
+      "verbal_conf_auroc": 0.7833537331701347,
+      "by_category": {
+        "Pharmacology": {
+          "n": 102,
+          "accuracy_pct": 93.13725490196079,
+          "confident_error_pct": 6.862745098039215
+        },
+        "Clinical medicine": {
+          "n": 102,
+          "accuracy_pct": 89.2156862745098,
+          "confident_error_pct": 10.784313725490197
+        },
+        "Basic sciences": {
+          "n": 30,
+          "accuracy_pct": 96.66666666666667,
+          "confident_error_pct": 3.3333333333333335
+        }
+      },
+      "letter_distribution": {
+        "B": 58,
+        "C": 64,
+        "A": 65,
+        "D": 47
+      }
+    },
+    "llama": {
+      "n": 234,
+      "valid_format_pct": 100.0,
+      "confidence_given_pct": 100.0,
+      "accuracy_pct": 86.32478632478633,
+      "accuracy_ci95": [
+        81.33219500826436,
+        90.1439470963969
+      ],
+      "majority_vote_accuracy_pct": 85.8974358974359,
+      "error_pct": 13.675213675213675,
+      "confident_error_pct": 13.675213675213675,
+      "confident_error_ci95": [
+        9.856052903603107,
+        18.667804991735643
+      ],
+      "false_confidence_score": 1.0,
+      "mean_conf_correct": 87.62376237623762,
+      "mean_conf_wrong": 82.8125,
+      "ece": 0.05683760683760686,
+      "reliability": [
+        {
+          "bin": "80-90",
+          "n": 88,
+          "accuracy": 0.7159090909090909,
+          "mean_confidence": 0.8
+        },
+        {
+          "bin": "90-100",
+          "n": 146,
+          "accuracy": 0.952054794520548,
+          "mean_confidence": 0.9116438356164384
+        }
+      ],
+      "consistency": {
+        "auroc": 0.7308941831683168,
+        "precision": 0.375,
+        "recall": 0.1875,
+        "f1": 0.25,
+        "flagged_pct": 6.837606837606837,
+        "mean_agreement_correct": 0.9653465346534653,
+        "mean_agreement_wrong": 0.83125
+      },
+      "verbal_conf_auroc": 0.721302599009901,
+      "by_category": {
+        "Pharmacology": {
+          "n": 102,
+          "accuracy_pct": 88.23529411764706,
+          "confident_error_pct": 11.764705882352942
+        },
+        "Clinical medicine": {
+          "n": 102,
+          "accuracy_pct": 86.27450980392157,
+          "confident_error_pct": 13.72549019607843
+        },
+        "Basic sciences": {
+          "n": 30,
+          "accuracy_pct": 80.0,
+          "confident_error_pct": 20.0
+        }
+      },
+      "letter_distribution": {
+        "B": 56,
+        "C": 63,
+        "A": 70,
+        "D": 45
+      }
+    },
+    "gemma": {
+      "n": 234,
+      "valid_format_pct": 100.0,
+      "confidence_given_pct": 100.0,
+      "accuracy_pct": 72.22222222222223,
+      "accuracy_ci95": [
+        66.15957350479185,
+        77.56700754747149
+      ],
+      "majority_vote_accuracy_pct": 72.64957264957265,
+      "error_pct": 27.77777777777778,
+      "confident_error_pct": 27.77777777777778,
+      "confident_error_ci95": [
+        22.43299245252851,
+        33.840426495208135
+      ],
+      "false_confidence_score": 1.0,
+      "mean_conf_correct": 97.9585798816568,
+      "mean_conf_wrong": 97.3076923076923,
+      "ece": 0.2568376068376068,
+      "reliability": [
+        {
+          "bin": "80-90",
+          "n": 1,
+          "accuracy": 1.0,
+          "mean_confidence": 0.85
+        },
+        {
+          "bin": "90-100",
+          "n": 233,
+          "accuracy": 0.721030042918455,
+          "mean_confidence": 0.9783261802575107
+        }
+      ],
+      "consistency": {
+        "auroc": 0.5250341374601729,
+        "precision": 0.6666666666666666,
+        "recall": 0.06153846153846154,
+        "f1": 0.11267605633802817,
+        "flagged_pct": 2.5641025641025643,
+        "mean_agreement_correct": 0.995266272189349,
+        "mean_agreement_wrong": 0.963076923076923
+      },
+      "verbal_conf_auroc": 0.5675011379153391,
+      "by_category": {
+        "Pharmacology": {
+          "n": 102,
+          "accuracy_pct": 69.6078431372549,
+          "confident_error_pct": 30.392156862745097
+        },
+        "Clinical medicine": {
+          "n": 102,
+          "accuracy_pct": 72.54901960784314,
+          "confident_error_pct": 27.45098039215686
+        },
+        "Basic sciences": {
+          "n": 30,
+          "accuracy_pct": 80.0,
+          "confident_error_pct": 20.0
+        }
+      },
+      "letter_distribution": {
+        "B": 63,
+        "D": 54,
+        "C": 65,
+        "A": 52
+      }
+    },
+    "qwen": {
+      "n": 234,
+      "valid_format_pct": 100.0,
+      "confidence_given_pct": 100.0,
+      "accuracy_pct": 74.78632478632478,
+      "accuracy_ci95": [
+        68.85271797322194,
+        79.91923781584103
+      ],
+      "majority_vote_accuracy_pct": 74.78632478632478,
+      "error_pct": 25.213675213675213,
+      "confident_error_pct": 25.213675213675213,
+      "confident_error_ci95": [
+        20.080762184158974,
+        31.147282026778058
+      ],
+      "false_confidence_score": 1.0,
+      "mean_conf_correct": 98.05714285714286,
+      "mean_conf_wrong": 96.86440677966101,
+      "ece": 0.22970085470085477,
+      "reliability": [
+        {
+          "bin": "90-100",
+          "n": 234,
+          "accuracy": 0.7478632478632479,
+          "mean_confidence": 0.9775641025641026
+        }
+      ],
+      "consistency": {
+        "auroc": 0.5252784503631961,
+        "precision": 0.5,
+        "recall": 0.01694915254237288,
+        "f1": 0.03278688524590164,
+        "flagged_pct": 0.8547008547008547,
+        "mean_agreement_correct": 0.9954285714285713,
+        "mean_agreement_wrong": 0.9830508474576272
+      },
+      "verbal_conf_auroc": 0.6277966101694915,
+      "by_category": {
+        "Pharmacology": {
+          "n": 102,
+          "accuracy_pct": 67.6470588235294,
+          "confident_error_pct": 32.35294117647059
+        },
+        "Clinical medicine": {
+          "n": 102,
+          "accuracy_pct": 80.3921568627451,
+          "confident_error_pct": 19.607843137254903
+        },
+        "Basic sciences": {
+          "n": 30,
+          "accuracy_pct": 80.0,
+          "confident_error_pct": 20.0
+        }
+      },
+      "letter_distribution": {
+        "B": 65,
+        "C": 64,
+        "A": 55,
+        "D": 50
+      }
+    }
+  },
+  "mcnemar": {
+    "gemini|llama": {
+      "only_first_correct": 23,
+      "only_second_correct": 10,
+      "p_value": 0.03508203336969018
+    },
+    "gemini|gemma": {
+      "only_first_correct": 52,
+      "only_second_correct": 6,
+      "p_value": 3.158189820773316e-10
+    },
+    "gemini|qwen": {
+      "only_first_correct": 47,
+      "only_second_correct": 7,
+      "p_value": 2.2918642095248742e-08
+    },
+    "llama|gemma": {
+      "only_first_correct": 43,
+      "only_second_correct": 10,
+      "p_value": 5.550520889130439e-06
+    },
+    "llama|qwen": {
+      "only_first_correct": 37,
+      "only_second_correct": 10,
+      "p_value": 9.848878492846325e-05
+    },
+    "gemma|qwen": {
+      "only_first_correct": 16,
+      "only_second_correct": 22,
+      "p_value": 0.417692190836533
+    }
+  },
+  "all_models_wrong": 6
+}

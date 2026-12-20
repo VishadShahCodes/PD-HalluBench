@@ -1,0 +1,23 @@
+{
+  "ollama_version_now": "0.40.21",
+  "models": {
+    "llama": {
+      "original_accuracy_pct": 91.02564102564102,
+      "rerun_accuracy_pct": 91.02564102564102,
+      "identical": 234,
+      "changed_ids": []
+    },
+    "gemma": {
+      "original_accuracy_pct": 79.05982905982906,
+      "rerun_accuracy_pct": 79.05982905982906,
+      "identical": 234,
+      "changed_ids": []
+    },
+    "qwen": {
+      "original_accuracy_pct": 75.64102564102564,
+      "rerun_accuracy_pct": 75.64102564102564,
+      "identical": 234,
+      "changed_ids": []
+    }
+  }
+}
