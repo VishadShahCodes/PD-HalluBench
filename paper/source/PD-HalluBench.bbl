@@ -1,4 +1,4 @@
-\begin{thebibliography}{27}
+\begin{thebibliography}{32}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -71,6 +71,11 @@ Yubin Kim, Hyewon Jeong, Shen Chen, Shuyue~Stella Li, Chanwoo Park, Mingyu Lu, e
 \newblock Medical hallucination in foundation models and their impact on healthcare.
 \newblock medRxiv 2025.02.28.25323115, 2025.
 
+\bibitem[Lange et~al.(2026)Lange, Mardi, Binder, Reich, Odorfer, and Volkmann]{lange}
+Florian Lange, Ssaman Mardi, Tobias Binder, Martin~M. Reich, Thorsten Odorfer, and Jens Volkmann.
+\newblock Real-world use and evaluation of a generative {AI} chatbot for {Parkinson's} disease information: a prospective observational study.
+\newblock \emph{The Lancet Regional Health -- Europe}, 70:\penalty0 101866, 2026.
+
 \bibitem[Manakul et~al.(2023)Manakul, Liusie, and Gales]{selfcheck}
 Potsawee Manakul, Adian Liusie, and Mark Gales.
 \newblock {SelfCheckGPT}: Zero-resource black-box hallucination detection for generative large language models.
@@ -91,6 +96,11 @@ Robert~G. Newcombe.
 \newblock Interval estimation for the difference between independent proportions: comparison of eleven methods.
 \newblock \emph{Statistics in Medicine}, 17\penalty0 (8):\penalty0 873--890, 1998.
 
+\bibitem[Oliveira et~al.(2024)Oliveira, Coelho, Guedes, Cattoni, Carvalho, and Duarte-Batista]{oliveira}
+Ana~L{\'u}cia Oliveira, Miguel Coelho, Leonor~Correia Guedes, Maria~Bego{\~n}a Cattoni, Herculano Carvalho, and Pedro Duarte-Batista.
+\newblock Performance of {ChatGPT} 3.5 and 4 as a tool for patient support before and after {DBS} surgery for {Parkinson's} disease.
+\newblock \emph{Neurological Sciences}, 45\penalty0 (12):\penalty0 5757--5764, 2024.
+
 \bibitem[{Ollama}(2026)]{ollama}
 {Ollama}.
 \newblock Ollama.
@@ -102,10 +112,20 @@ Ankit Pal, Logesh~Kumar Umapathi, and Malaikannan Sankarasubbu.
 \newblock {MedMCQA}: A large-scale multi-subject multi-choice dataset for medical domain question answering.
 \newblock In \emph{Proceedings of the Conference on Health, Inference, and Learning}, volume 174 of \emph{Proceedings of Machine Learning Research}, pages 248--260, 2022.
 
+\bibitem[Riccio et~al.(2026)Riccio, Coppola, Chiariello, Giglio, and De~Rosa]{riccio}
+Gabriele Riccio, Rosa Coppola, Maria~Rosaria Chiariello, Augusta Giglio, and Anna De~Rosa.
+\newblock Quality and readability of {ChatGPT} performance on {Parkinson's} disease.
+\newblock \emph{Movement Disorders Clinical Practice}, 13\penalty0 (11):\penalty0 3026--3030, 2026.
+
 \bibitem[Sclar et~al.(2024)Sclar, Choi, Tsvetkov, and Suhr]{sclar}
 Melanie Sclar, Yejin Choi, Yulia Tsvetkov, and Alane Suhr.
 \newblock Quantifying language models' sensitivity to spurious features in prompt design or: How {I} learned to start worrying about prompt formatting.
 \newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[Shechter et~al.(2026)Shechter, Klevor, Kouchache, Bouhadoun, and Postuma]{shechter}
+Yosef Shechter, Raymond Klevor, Trycia Kouchache, Sarah Bouhadoun, and Ronald~B. Postuma.
+\newblock Benchmarking general and medical {LLM} performance in {Parkinson's} disease management.
+\newblock \emph{Clinical Parkinsonism \& Related Disorders}, 15:\penalty0 100517, 2026.
 
 \bibitem[Singhal et~al.(2023)Singhal, Azizi, Tu, Mahdavi, Wei, Chung, et~al.]{singhal}
 Karan Singhal, Shekoofeh Azizi, Tao Tu, S.~Sara Mahdavi, Jason Wei, Hyung~Won Chung, et~al.
@@ -121,6 +141,11 @@ Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc Le, Ed~Chi, Sharan Narang, Aakanks
 Edwin~B. Wilson.
 \newblock Probable inference, the law of succession, and statistical inference.
 \newblock \emph{Journal of the American Statistical Association}, 22\penalty0 (158):\penalty0 209--212, 1927.
+
+\bibitem[Xie et~al.(2026)Xie, Wei, Xiong, Lu, Peng, and Ma]{xie}
+Ludi Xie, Rumeng Wei, Li~Xiong, Rui Lu, Kangwen Peng, and Wenlin Ma.
+\newblock Comparative performance of nine large language models on professional {Parkinson's} disease tasks: a multidimensional benchmark study.
+\newblock \emph{Frontiers in Neurology}, 17:\penalty0 1970459, 2026.
 
 \bibitem[Xiong et~al.(2024)Xiong, Hu, Lu, Li, Fu, He, and Hooi]{xiong}
 Miao Xiong, Zhiyuan Hu, Xinyang Lu, Yifei Li, Jie Fu, Junxian He, and Bryan Hooi.
