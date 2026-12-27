@@ -65,7 +65,7 @@ def main():
     print("\n" + "=" * 70 + "\nComparison\n" + "=" * 70, flush=True)
     subprocess.run([sys.executable, os.path.join(HERE, "compare_sets.py")], cwd=HERE)
     print("\nIf any step said 'Not finished yet', run START_CONTROL.bat again later (for Gemini: tomorrow).")
-    print("When every step is finished, tell Claude it is DONE.")
+    print("When every step is finished, the results are in results_comparison/.")
 
 
 if __name__ == "__main__":
